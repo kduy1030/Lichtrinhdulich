@@ -78,9 +78,9 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--navy);
+  background: #FFFFFF;
   border: 2.5px solid var(--bg-app);
-  color: var(--mint);
+  color: #ffffff;
   font-weight: 800;
   font-size: 13px;
   display: grid;
@@ -133,7 +133,7 @@
   height: 22px;
   border-radius: 50%;
   background: var(--accent);
-  color: var(--navy);
+  color: #FFFFFF;
   font-weight: 800;
   font-size: 11px;
   display: grid;
