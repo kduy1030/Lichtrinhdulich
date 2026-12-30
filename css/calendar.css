@@ -1,0 +1,431 @@
+/* Giao diện Lịch trình kiểu Google Calendar (tối đa 2 ngày, 00:00 - 23:59) */
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cal-day-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-range-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mint);
+  min-width: 96px;
+  text-align: center;
+}
+
+.cal-tools-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Thanh tổng chi phí cả nhóm & pill lọc phân loại */
+.cal-cost-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cost-totals-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cost-total-main {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cost-total-main strong {
+  color: var(--mint);
+  font-size: 15px;
+}
+
+.cost-total-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.cat-filter-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.cat-filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.cat-chip.active {
+  opacity: 1;
+  border-color: var(--mint);
+  background: var(--bg-surface);
+}
+
+.cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Khung lịch Google Calendar */
+.cal-frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-grid);
+  overflow: hidden;
+}
+
+.cal-head-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+.cal-head-row.single-day {
+  grid-template-columns: 48px 1fr;
+}
+
+.cal-tz-cell {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px 2px;
+  font-size: 10px;
+  color: var(--text-dim);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.cal-day-head {
+  padding: 7px 6px;
+  text-align: center;
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cal-day-head:last-child {
+  border-right: none;
+}
+
+.cal-day-dow {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.cal-day-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.cal-day-head.is-today .cal-day-num {
+  background: var(--accent);
+  color: #0E1726;
+}
+
+.cal-day-cost {
+  font-size: 10px;
+  color: var(--mint);
+  font-weight: 600;
+}
+
+.cal-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr;
+  position: relative;
+  width: 100%;
+}
+
+.cal-grid.single-day {
+  grid-template-columns: 48px 1fr;
+}
+
+.cal-time-col {
+  position: relative;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-subtle);
+  user-select: none;
+}
+
+.cal-hour-label {
+  position: absolute;
+  left: 0;
+  right: 4px;
+  text-align: right;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+.cal-day-col {
+  position: relative;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-grid);
+  cursor: pointer;
+}
+
+.cal-day-col:last-child {
+  border-right: none;
+}
+
+.cal-hour-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(91, 145, 163, 0.16);
+  pointer-events: none;
+}
+
+.cal-half-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgba(91, 145, 163, 0.08);
+  pointer-events: none;
+}
+
+.cal-now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--now-line);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.cal-now-line::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--now-line);
+}
+
+/* Event Block — chiều cao & vị trí tính theo đúng phút */
+.cal-event {
+  position: absolute;
+  border-radius: 6px;
+  padding: 3px 6px;
+  overflow: hidden;
+  border-left: 3px solid var(--cat-other-border);
+  background: var(--cat-other-bg);
+  color: var(--cat-other-text);
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: inset 0 0 0 1px rgba(19, 27, 43, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  transition: filter 0.12s ease, outline-color 0.2s ease;
+}
+
+.cal-event:active {
+  filter: brightness(1.15);
+}
+
+.cal-event.highlight-pulse {
+  outline: 2px solid var(--mint);
+  z-index: 12;
+  animation: eventPulse 1.4s ease 2;
+}
+
+@keyframes eventPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.38); }
+}
+
+.cal-event[data-cat="Xăng xe"] {
+  background: var(--cat-fuel-bg);
+  border-left-color: var(--cat-fuel-border);
+  color: var(--cat-fuel-text);
+}
+
+.cal-event[data-cat="Lưu trú"] {
+  background: var(--cat-stay-bg);
+  border-left-color: var(--cat-stay-border);
+  color: var(--cat-stay-text);
+}
+
+.cal-event[data-cat="Ăn uống"] {
+  background: var(--cat-food-bg);
+  border-left-color: var(--cat-food-border);
+  color: var(--cat-food-text);
+}
+
+.cal-event[data-cat="Vé tham quan"] {
+  background: var(--cat-ticket-bg);
+  border-left-color: var(--cat-ticket-border);
+  color: var(--cat-ticket-text);
+}
+
+.cal-ev-title {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.cal-ev-meta {
+  font-size: 10px;
+  line-height: 1.2;
+  opacity: 0.9;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.cal-ev-time {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+.cal-ev-cost {
+  font-weight: 700;
+  background: rgba(19, 27, 43, 0.42);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.cal-ev-pin-badge {
+  font-size: 9.5px;
+  background: rgba(19, 27, 43, 0.55);
+  color: var(--mint);
+  padding: 0 4px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.cal-ev-compact {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 5px;
+}
+
+.cal-ev-compact .cal-ev-title {
+  -webkit-line-clamp: 1;
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Floating Action Button */
+.fab {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid var(--mint);
+  background: var(--accent);
+  color: #0E1726;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 15;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+@media (min-width: 768px) {
+  .cal-head-row,
+  .cal-grid {
+    grid-template-columns: 60px 1fr 1fr;
+  }
+  .cal-head-row.single-day,
+  .cal-grid.single-day {
+    grid-template-columns: 60px 1fr;
+  }
+  .cal-ev-title {
+    font-size: 12px;
+  }
+  .cal-ev-meta {
+    font-size: 11px;
+  }
+  .cal-hour-label {
+    font-size: 11px;
+  }
+  .cal-toolbar,
+  .cal-cost-bar {
+    padding: 8px 16px;
+  }
+}

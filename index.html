@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#131B2B" />
+  <title>TripBoard — Lập Kế Hoạch Du Lịch</title>
+
+  <!-- Leaflet 1.9.4 (bản đồ vệ tinh Esri miễn phí, không cần API key) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Styles tách theo module để dễ bảo trì -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/calendar.css" />
+  <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/checklist.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== TRANG CHỦ ==================== -->
+    <section id="view-home" class="view active" aria-label="Danh sách kế hoạch du lịch">
+      <header class="top-bar home-top-bar">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">TB</div>
+          <div class="brand-text">
+            <h1>Travel</h1>
+            <p class="subtitle">Kế hoạch du lịch</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-home-restore-sample" title="Nạp lại chuyến mẫu Ninh Bình">
+            + Dữ liệu mẫu
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-new-trip">
+            + Tạo chuyến
+          </button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <div class="home-summary-strip" id="home-summary-strip"></div>
+        <div class="trip-grid" id="trip-list"></div>
+      </main>
+    </section>
+
+    <!-- ==================== CHI TIẾT CHUYẾN ĐI ==================== -->
+    <section id="view-trip" class="view" aria-label="Chi tiết kế hoạch chuyến đi">
+      <header class="top-bar trip-top-bar">
+        <button type="button" class="icon-btn" id="btn-back-home" aria-label="Về trang chủ" title="Về trang chủ">
+          ←
+        </button>
+
+        <div class="trip-header-info" id="trip-header-info" title="Chạm để sửa thông tin chuyến">
+          <h2 id="trip-title">Tên chuyến đi</h2>
+          <p id="trip-meta" class="subtitle"></p>
+        </div>
+
+        <div class="top-actions">
+          <!-- Tab ngang trên desktop (mobile dùng bottom-nav) -->
+          <nav class="desktop-tabs" aria-label="Chuyển mục">
+            <button type="button" class="seg-tab active" data-tab="calendar">Lịch trình</button>
+            <button type="button" class="seg-tab" data-tab="map">Bản đồ</button>
+            <button type="button" class="seg-tab" data-tab="checklist">Checklist</button>
+          </nav>
+
+          <button type="button" class="btn btn-restore btn-sm hidden" id="btn-quick-restore" title="Khôi phục trạng thái trước khi nhập JSON">
+            ↺ Khôi phục
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-open-json" title="Nhập/Xuất JSON & Prompt AI">
+            JSON
+          </button>
+        </div>
+      </header>
+
+      <!-- Thanh thông báo khôi phục nhanh sau khi vừa ghi đè JSON -->
+      <div id="restore-banner" class="restore-banner hidden" role="status">
+        <span id="restore-banner-text">Đã ghi đè chuyến đi bằng JSON.</span>
+        <div class="restore-banner-actions">
+          <button type="button" class="btn btn-sm btn-primary" id="btn-banner-restore">Khôi phục bản cũ</button>
+          <button type="button" class="icon-btn icon-btn-sm" id="btn-banner-dismiss" aria-label="Ẩn">✕</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: LỊCH TRÌNH (GOOGLE CALENDAR, TỐI ĐA 2 NGÀY) -->
+      <div id="tab-calendar" class="tab-panel active">
+        <div class="cal-toolbar">
+          <div class="cal-day-nav">
+            <button type="button" class="icon-btn icon-btn-sm" id="btn-cal-prev" aria-label="Cặp ngày trước">‹</button>
+            <span class="cal-range-label" id="cal-range-label">Ngày 1 – 2</span>
+            <button type="button" class="icon-btn icon-btn-sm" id="btn-cal-next" aria-label="Cặp ngày sau">›</button>
+          </div>
+          <div class="cal-tools-right">
+            <select id="cal-zoom-select" class="select-compact" aria-label="Tỷ lệ khung giờ">
+              <option value="44">Gọn</option>
+              <option value="60" selected>Vừa</option>
+              <option value="84">Rộng</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-cal-add-day" title="Thêm 1 ngày">+ Ngày</button>
+          </div>
+        </div>
+
+        <!-- Chi phí cả nhóm + lọc theo phân loại -->
+        <div class="cal-cost-bar" id="cal-cost-bar"></div>
+
+        <!-- Lưới lịch 00:00 - 23:59 tối đa 2 ngày -->
+        <div class="cal-frame">
+          <div class="cal-head-row" id="cal-head-row"></div>
+          <div class="cal-scroll" id="cal-scroll">
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+        </div>
+
+        <button type="button" class="fab" id="btn-fab-add-event" aria-label="Thêm sự kiện mới" title="Thêm sự kiện">
+          +
+        </button>
+      </div>
+
+      <!-- TAB 2: BẢN ĐỒ VỆ TINH (LEAFLET + ESRI, KHÔNG CẦN API KEY) -->
+      <div id="tab-map" class="tab-panel">
+        <div class="map-toolbar">
+          <div class="map-mode-group">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-toggle-pin-mode">
+              + Chạm để ghim
+            </button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-add-pin-coord">
+              Nhập tọa độ
+            </button>
+          </div>
+          <div class="map-layer-group">
+            <select id="map-layer-select" class="select-compact" aria-label="Lớp bản đồ">
+              <option value="satellite-labels" selected>Vệ tinh + Nhãn</option>
+              <option value="satellite">Vệ tinh thuần</option>
+              <option value="street">Bản đồ đường</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pin-mode-hint" class="pin-mode-hint hidden">
+          Chế độ ghim đang BẬT: chạm lên bất kỳ vị trí nào trên bản đồ để tạo ghim số mới.
+          <button type="button" class="btn-link" id="btn-cancel-pin-mode">Tắt</button>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-canvas-wrap">
+            <div id="leaflet-map" class="leaflet-map" aria-label="Bản đồ vệ tinh các điểm đến"></div>
+            <button type="button" class="map-fit-btn" id="btn-map-fit" title="Thu gọn thấy tất cả ghim">
+              ⌖ Căn tất cả
+            </button>
+          </div>
+
+          <aside class="map-drawer" id="map-drawer">
+            <div class="map-drawer-handle" id="map-drawer-handle">
+              <span class="drawer-grip" aria-hidden="true"></span>
+              <div class="drawer-title-row">
+                <strong id="map-pin-count">0 điểm ghim</strong>
+                <span class="drawer-sub">Kéo thả ghim hoặc bấm ↑↓ đổi số</span>
+              </div>
+              <button type="button" class="icon-btn icon-btn-sm" id="btn-toggle-drawer" aria-label="Thu gọn/mở rộng danh sách">▾</button>
+            </div>
+            <div class="map-pin-list" id="map-pin-list"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB 3: CHECKLIST CHIA NHÓM + NGƯỜI PHỤ TRÁCH -->
+      <div id="tab-checklist" class="tab-panel">
+        <div class="check-container">
+          <div class="check-progress-card" id="check-progress-card"></div>
+
+          <form id="check-quick-add" class="check-quick-add" autocomplete="off">
+            <input type="text" id="check-new-text" class="input" placeholder="Thêm mục cần chuẩn bị..." required />
+            <div class="check-quick-row">
+              <select id="check-new-group" class="select-compact" aria-label="Nhóm checklist"></select>
+              <select id="check-new-assignee" class="select-compact" aria-label="Người phụ trách"></select>
+              <button type="submit" class="btn btn-primary btn-sm">+ Thêm</button>
+            </div>
+          </form>
+
+          <div class="check-filters" id="check-filters"></div>
+          <div class="check-groups" id="check-groups"></div>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAVIGATION (MOBILE-FIRST) -->
+      <nav class="bottom-nav" aria-label="Điều hướng chính">
+        <button type="button" class="bottom-nav-item active" data-tab="calendar">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span class="nav-label">Lịch trình</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-tab="map">
+          <span class="nav-icon" aria-hidden="true">⌖</span>
+          <span class="nav-label">Bản đồ</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-tab="checklist">
+          <span class="nav-icon" aria-hidden="true">☑</span>
+          <span class="nav-label">Checklist</span>
+        </button>
+      </nav>
+    </section>
+  </div>
+
+  <!-- MODAL CONTAINER (BOTTOM SHEET TRÊN MOBILE, DIALOG TRÊN DESKTOP) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div id="modal-sheet" class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Tiêu đề</h3>
+        <button type="button" class="icon-btn icon-btn-sm" id="modal-close" aria-label="Đóng">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer hidden"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- App scripts (classic order: chạy tốt cả khi mở trực tiếp file:// lẫn GitHub Pages) -->
+  <script src="js/constants.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/checklist.js"></script>
+  <script src="js/json-importer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
