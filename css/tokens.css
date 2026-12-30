@@ -1,57 +1,52 @@
-/* Bảng màu chính trích xuất trực tiếp từ palette người dùng cung cấp:
-   #131B2B (nền navy đậm), #2F4A63 (surface xanh đá), #5B91A3 (accent xanh ngọc trầm), #CFEAE0 (chữ/mint sáng) */
 :root {
-  --navy: #131B2B;
-  --slate: #2F4A63;
-  --teal: #5B91A3;
-  --mint: #CFEAE0;
+  --navy: #334E8F;
+  --slate: #4E8EC0;
+  --teal: #85D4E8;
+  --mint: #334E8F;
 
-  /* Sắc độ phụ sinh ra trực tiếp từ 4 màu chính (không neon, không blur nặng) */
-  --bg-app: var(--navy);
-  --bg-grid: #101725;
-  --bg-panel: #192538;
-  --bg-card: #1F3047;
-  --bg-surface: var(--slate);
-  --bg-input: #131F31;
+  --bg-app: #FFFFFF;
+  --bg-grid: #FFFFFF;
+  --bg-panel: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-surface: #E6F4F9;
+  --bg-input: #F4F7FA;
 
-  --text-main: #E7F4EF;
-  --text-mint: var(--mint);
-  --text-muted: #9AB8C3;
-  --text-dim: #7393A1;
+  --text-main: #334E8F;
+  --text-mint: #334E8F;
+  --text-muted: #334E8F;
+  --text-dim: #334E8F;
 
-  --border-subtle: rgba(91, 145, 163, 0.28);
-  --border-strong: rgba(207, 234, 224, 0.34);
+  --border-subtle: #D4E0EC;
+  --border-strong: #4E8EC0;
 
-  --accent: var(--teal);
-  --accent-hover: #6DA3B5;
-  --accent-soft: rgba(91, 145, 163, 0.22);
+  --accent: #4E8EC0;
+  --accent-hover: #4E8EC0;
+  --accent-soft: rgba(133, 212, 232, 0.4);
 
-  /* Cảnh báo/nguy hiểm trầm hợp nền tối */
-  --danger: #D96B75;
-  --danger-soft: rgba(217, 107, 117, 0.18);
-  --warning: #E5B55C;
-  --now-line: #E86A5D;
+  --danger: #334E8F;
+  --danger-soft: rgba(133, 212, 232, 0.4);
+  --warning: #85D4E8;
+  --now-line: #334E8F;
 
-  /* Màu phân loại sự kiện (giữ đúng tinh thần bảng Excel: tím, xanh ngọc, hồng, vàng) */
-  --cat-fuel-bg: rgba(145, 141, 224, 0.22);
-  --cat-fuel-border: #9E9BE8;
-  --cat-fuel-text: #E6E5FF;
+  --cat-fuel-bg: #334E8F;
+  --cat-fuel-border: #263B70;
+  --cat-fuel-text: #FFFFFF;
 
-  --cat-stay-bg: rgba(77, 179, 156, 0.22);
-  --cat-stay-border: #5AC9B0;
-  --cat-stay-text: #CFEAE0;
+  --cat-stay-bg: #4E8EC0;
+  --cat-stay-border: #3B74A1;
+  --cat-stay-text: #FFFFFF;
 
-  --cat-food-bg: rgba(222, 122, 153, 0.22);
-  --cat-food-border: #EC8EAA;
-  --cat-food-text: #FCE0E9;
+  --cat-food-bg: #85D4E8;
+  --cat-food-border: #5CB9D1;
+  --cat-food-text: #1A2B56;
 
-  --cat-ticket-bg: rgba(229, 181, 92, 0.22);
-  --cat-ticket-border: #F0C673;
-  --cat-ticket-text: #FDEFCF;
+  --cat-ticket-bg: #BFEAF4;
+  --cat-ticket-border: #79CBE0;
+  --cat-ticket-text: #1A2B56;
 
-  --cat-other-bg: rgba(91, 145, 163, 0.26);
-  --cat-other-border: #76ABC0;
-  --cat-other-text: #CFEAE0;
+  --cat-other-bg: #E6F4F9;
+  --cat-other-border: #85D4E8;
+  --cat-other-text: #334E8F;
 
   /* Kích thước chuẩn mobile-first */
   --header-h: 56px;

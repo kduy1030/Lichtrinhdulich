@@ -5,8 +5,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 8px 10px;
-  background: var(--bg-panel);
-  border-bottom: 1px solid var(--border-subtle);
+  background: #E6F4F9;
+  border-bottom: 1px solid #BFE0EE;
   flex-wrap: wrap;
 }
 
@@ -18,13 +18,13 @@
 .btn.pin-mode-active {
   background: var(--warning);
   border-color: var(--warning);
-  color: #131B2B;
+  color: var(--navy);
 }
 
 .pin-mode-hint {
-  background: #2C393D;
-  color: #FDEFCF;
-  border-bottom: 1px solid rgba(229, 181, 92, 0.45);
+  background: var(--bg-surface);
+  color: var(--navy);
+  border-bottom: 1px solid var(--accent);
   padding: 7px 12px;
   font-size: 12px;
   text-align: center;
@@ -49,7 +49,7 @@
 .leaflet-map {
   width: 100%;
   height: 100%;
-  background: #101725;
+  background: var(--bg-grid);
 }
 
 .map-fit-btn {
@@ -78,9 +78,9 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--slate);
-  border: 2.5px solid var(--mint);
-  color: #FFFFFF;
+  background: var(--navy);
+  border: 2.5px solid var(--bg-app);
+  color: var(--mint);
   font-weight: 800;
   font-size: 13px;
   display: grid;
@@ -89,13 +89,13 @@
   transition: transform 0.15s ease;
 }
 
-.pin-number-marker.cat-fuel { background: #5E59B8; border-color: #E6E5FF; }
-.pin-number-marker.cat-stay { background: #2A7D6B; border-color: #CFEAE0; }
-.pin-number-marker.cat-food { background: #A94B6A; border-color: #FCE0E9; }
-.pin-number-marker.cat-ticket { background: #A87B28; border-color: #FDEFCF; }
+.pin-number-marker.cat-fuel,
+.pin-number-marker.cat-stay,
+.pin-number-marker.cat-food,
+.pin-number-marker.cat-ticket { background: var(--navy); border-color: var(--bg-app); }
 .pin-number-marker.selected {
   transform: scale(1.22);
-  box-shadow: 0 0 0 4px rgba(207, 234, 224, 0.45), 0 4px 14px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 0 4px rgba(133, 212, 232, 0.55), 0 4px 14px rgba(51, 78, 143, 0.35);
 }
 
 /* Tùy biến popup Leaflet hợp theme tối */
@@ -133,7 +133,7 @@
   height: 22px;
   border-radius: 50%;
   background: var(--accent);
-  color: #0E1726;
+  color: var(--navy);
   font-weight: 800;
   font-size: 11px;
   display: grid;
@@ -185,8 +185,8 @@
 }
 
 .leaflet-control-attribution {
-  background: rgba(19, 27, 43, 0.78) !important;
-  color: var(--text-muted) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--navy) !important;
   font-size: 10px !important;
 }
 
@@ -196,7 +196,7 @@
 
 /* Drawer danh sách điểm ghim phía dưới (mobile) */
 .map-drawer {
-  background: var(--bg-panel);
+  background: #FFFFFF;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -256,30 +256,32 @@
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background: #E6F4F9;
+  border: 1px solid var(--teal);
+  border-left: 4px solid var(--navy);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
   cursor: pointer;
 }
 
 .pin-row.active {
-  border-color: var(--mint);
-  background: var(--bg-surface);
+  border-color: var(--teal);
+  border-left-color: var(--navy);
+  background: #E6F4F9;
 }
 
-.pin-row-badge.cat-fuel { background: #5E59B8; border-color: #E6E5FF; }
-.pin-row-badge.cat-stay { background: #2A7D6B; border-color: #CFEAE0; }
-.pin-row-badge.cat-food { background: #A94B6A; border-color: #FCE0E9; }
-.pin-row-badge.cat-ticket { background: #A87B28; border-color: #FDEFCF; }
+.pin-row-badge.cat-fuel,
+.pin-row-badge.cat-stay,
+.pin-row-badge.cat-food,
+.pin-row-badge.cat-ticket { background: var(--navy); border-color: var(--bg-app); }
 
 .pin-row-badge {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--slate);
-  border: 2px solid var(--mint);
-  color: #FFFFFF;
+  background: var(--navy);
+  border: 2px solid var(--bg-app);
+  color: var(--bg-app);
   font-size: 12px;
   font-weight: 800;
   display: grid;
@@ -325,13 +327,19 @@
 }
 
 .mini-btn {
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-panel);
-  color: var(--mint);
+  border: 1px solid var(--slate);
+  background: #FFFFFF;
+  color: var(--navy);
   border-radius: 5px;
   padding: 3px 6px;
   font-size: 11px;
   cursor: pointer;
+}
+
+.pin-ev-link {
+  border-color: var(--teal);
+  background: #FFFFFF;
+  color: var(--navy);
 }
 
 .mini-btn:disabled {

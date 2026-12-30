@@ -5,8 +5,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 8px 10px;
-  background: var(--bg-panel);
-  border-bottom: 1px solid var(--border-subtle);
+  background: #E6F4F9;
+  border-bottom: 1px solid #BFE0EE;
 }
 
 .cal-day-nav {
@@ -35,8 +35,8 @@
   flex-direction: column;
   gap: 6px;
   padding: 8px 10px;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--border-subtle);
+  background: #E6F4F9;
+  border-bottom: 1px solid #BFE0EE;
 }
 
 .cost-totals-row {
@@ -80,20 +80,77 @@
   gap: 5px;
   padding: 4px 9px;
   border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-panel);
-  color: var(--text-main);
+  border: 1px solid #85D4E8;
+  background: #E6F4F9;
+  color: #334E8F;
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  opacity: 0.7;
+  opacity: 1;
+}
+
+.cat-chip[data-cat="Xăng xe"] {
+  background: var(--cat-fuel-bg);
+  border-color: var(--cat-fuel-border);
+  color: var(--cat-fuel-text);
+}
+
+.cat-chip[data-cat="Xăng xe"] .cat-dot {
+  background: var(--cat-fuel-border) !important;
+}
+
+.cat-chip[data-cat="Lưu trú"] {
+  background: var(--cat-stay-bg);
+  border-color: var(--cat-stay-border);
+  color: var(--cat-stay-text);
+}
+
+.cat-chip[data-cat="Lưu trú"] .cat-dot {
+  background: var(--cat-stay-border) !important;
+}
+
+.cat-chip[data-cat="Ăn uống"] {
+  background: var(--cat-food-bg);
+  border-color: var(--cat-food-border);
+  color: var(--cat-food-text);
+}
+
+.cat-chip[data-cat="Ăn uống"] .cat-dot {
+  background: var(--cat-food-border) !important;
+}
+
+.cat-chip[data-cat="Vé tham quan"] {
+  background: var(--cat-ticket-bg);
+  border-color: var(--cat-ticket-border);
+  color: var(--cat-ticket-text);
+}
+
+.cat-chip[data-cat="Vé tham quan"] .cat-dot {
+  background: var(--cat-ticket-border) !important;
+}
+
+.cat-chip[data-cat="Khác"] {
+  background: var(--cat-other-bg);
+  border-color: var(--cat-other-border);
+  color: var(--cat-other-text);
+}
+
+.cat-chip[data-cat="Khác"] .cat-dot {
+  background: var(--cat-other-border) !important;
+}
+
+.cat-chip:not(.active) {
+  background: #E6F4F9;
+  border-color: #85D4E8;
+  color: #334E8F;
 }
 
 .cat-chip.active {
   opacity: 1;
-  border-color: var(--mint);
-  background: var(--bg-surface);
+  background: #334E8F;
+  border-color: #334E8F;
+  color: #FFFFFF;
 }
 
 .cat-dot {
@@ -109,15 +166,15 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: var(--bg-grid);
+  background: #FFFFFF;
   overflow: hidden;
 }
 
 .cal-head-row {
   display: grid;
   grid-template-columns: 48px 1fr 1fr;
-  background: var(--bg-panel);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--slate);
+  border-bottom: 1px solid var(--teal);
   flex-shrink: 0;
   padding-right: 4px;
 }
@@ -132,14 +189,16 @@
   justify-content: center;
   padding: 6px 2px;
   font-size: 10px;
-  color: var(--text-dim);
-  border-right: 1px solid var(--border-subtle);
+  color: var(--navy);
+  background: #E6F4F9;
+  border-right: 1px solid #BFE0EE;
 }
 
 .cal-day-head {
   padding: 7px 6px;
+  background: #4E8EC0;
   text-align: center;
-  border-right: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--teal);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -153,7 +212,7 @@
 .cal-day-dow {
   font-size: 11px;
   font-weight: 600;
-  color: var(--text-muted);
+  color: #FFFFFF;
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
@@ -166,17 +225,17 @@
   place-items: center;
   font-size: 14px;
   font-weight: 700;
-  color: var(--text-main);
+  color: #FFFFFF;
 }
 
 .cal-day-head.is-today .cal-day-num {
   background: var(--accent);
-  color: #0E1726;
+  color: var(--navy);
 }
 
 .cal-day-cost {
   font-size: 10px;
-  color: var(--mint);
+  color: #FFFFFF;
   font-weight: 600;
 }
 
@@ -202,8 +261,8 @@
 
 .cal-time-col {
   position: relative;
-  background: var(--bg-panel);
-  border-right: 1px solid var(--border-subtle);
+  background: #E6F4F9;
+  border-right: 1px solid #BFE0EE;
   user-select: none;
 }
 
@@ -222,7 +281,7 @@
 .cal-day-col {
   position: relative;
   border-right: 1px solid var(--border-subtle);
-  background: var(--bg-grid);
+  background: #FFFFFF;
   cursor: pointer;
 }
 
@@ -234,7 +293,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1px solid rgba(91, 145, 163, 0.16);
+  border-top: 1px solid #DCEAF2;
   pointer-events: none;
 }
 
@@ -242,7 +301,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1px dashed rgba(91, 145, 163, 0.08);
+  border-top: 1px dashed #DCEAF2;
   pointer-events: none;
 }
 
@@ -273,12 +332,12 @@
   border-radius: 6px;
   padding: 3px 6px;
   overflow: hidden;
-  border-left: 3px solid var(--cat-other-border);
+  border-left: 4px solid var(--cat-other-border);
   background: var(--cat-other-bg);
   color: var(--cat-other-text);
   cursor: pointer;
   z-index: 3;
-  box-shadow: inset 0 0 0 1px rgba(19, 27, 43, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(51, 78, 143, 0.35);
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -352,15 +411,16 @@
 
 .cal-ev-cost {
   font-weight: 700;
-  background: rgba(19, 27, 43, 0.42);
+  background: var(--navy);
+  color: var(--bg-app);
   padding: 0 4px;
   border-radius: 3px;
 }
 
 .cal-ev-pin-badge {
   font-size: 9.5px;
-  background: rgba(19, 27, 43, 0.55);
-  color: var(--mint);
+  background: var(--navy);
+  color: var(--bg-app);
   padding: 0 4px;
   border-radius: 3px;
   font-weight: 700;
@@ -391,7 +451,7 @@
   border-radius: 16px;
   border: 1px solid var(--mint);
   background: var(--accent);
-  color: #0E1726;
+  color: #FFFFFF;
   font-size: 28px;
   font-weight: 500;
   line-height: 1;
