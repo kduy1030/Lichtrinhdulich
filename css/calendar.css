@@ -173,7 +173,7 @@
 .cal-head-row {
   display: grid;
   grid-template-columns: 48px 1fr 1fr;
-  background: var(--slate);
+  background: var(--text-mint);
   border-bottom: 1px solid var(--teal);
   flex-shrink: 0;
   padding-right: 4px;
@@ -196,7 +196,7 @@
 
 .cal-day-head {
   padding: 7px 6px;
-  background: #4E8EC0;
+  background: #6cc7fc;
   text-align: center;
   border-right: 1px solid var(--teal);
   display: flex;
